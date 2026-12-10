@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f7b6c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f11" media="(prefers-color-scheme: dark)">
+<title>تواصل معنا — قطارات مصر</title>
+<meta name="description" content="تواصل مع فريق قطارات مصر بخصوص مواعيد القطارات أو خطأ في البيانات.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="logo" href="../">قطارات مصر</a>
+<nav><a href="../">التطبيق</a><a href="../routes/">الخطوط</a><a href="../stations/">المحطات</a><a href="../about/">من نحن</a><a href="../contact/">تواصل</a></nav></header>
+<main>
+
+<h1>تواصل معنا</h1>
+<p class="lead">لو لقيت مواعيد غلط، أو محطة ناقصة، أو عندك اقتراح، اكتب لنا من الفورم ده.</p>
+<form class="cf" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="contact">
+<p hidden><label>لا تملأ ده<input name="bot-field"></label></p>
+<label for="n">الاسم</label><input id="n" name="name" type="text" required>
+<label for="e">البريد الإلكتروني (اختياري)</label><input id="e" name="email" type="email">
+<label for="m">رسالتك</label><textarea id="m" name="message" rows="5" required></textarea>
+<button type="submit">ابعت الرسالة</button>
+</form>
+<div class="note"><h3>ملاحظة</h3><p>الفورم بيوصلنا على استضافة الموقع، ومحتاج إنترنيت عشان يتبعت. التطبيق نفسه شغال من غير نت.</p></div>
+
+</main>
+<footer class="site">
+<p><a href="../">التطبيق</a> · <a href="../routes/">الخطوط</a> · <a href="../stations/">المحطات</a> · <a href="../about/">من نحن</a> · <a href="../contact/">تواصل معنا</a> · <a href="../privacy/">سياسة الخصوصية</a></p>
+<p class="muted">البيانات من جدول هيئة السكك الحديدية المصرية، آخر تحديث ٦ ديسمبر ٢٠٢٦. الصفحة تعمل بدون إنترنت بعد أول زيارة.</p>
+</footer>
+</div>
+</body>
+</html>
