@@ -25,7 +25,7 @@ table{width:100%;min-width:520px;border-collapse:collapse;margin:12px 0 18px;fon
 th,td{padding:9px 10px;text-align:start;border-bottom:1px solid var(--hair)}
 th{font-size:12px;color:var(--muted);font-weight:600;background:var(--surface)}
 tr:last-child td{border-bottom:0}
-td.t,direction-ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.t,direction-ltr{unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
 .badge{font-size:11px;font-weight:650;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
 .note{background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:14px;margin:14px 0}
 .note h3{margin:0 0 6px;font-size:14px}
@@ -42,3 +42,10 @@ form.cf{background:var(--surface);border:1px solid var(--hair);border-radius:14p
 form.cf label{font-size:13px;color:var(--muted)}
 form.cf input,form.cf textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--hair);border-radius:10px;background:var(--bg);color:var(--ink)}
 form.cf button{font:inherit;font-weight:650;padding:11px;border:0;border-radius:11px;background:var(--accent);color:#fff;cursor:pointer}
+
+.crumbs{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--accent)}
+.crumbs span[aria-current]{color:var(--ink)}
+main a{color:var(--accent)}
+.note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
