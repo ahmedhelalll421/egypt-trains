@@ -126,6 +126,21 @@ footer{text-align:center;color:var(--muted);font-size:11.5px;padding:16px 0 0;li
 .sk.big{height:44px;border-radius:12px}
 .sk.w60{width:60%}
 @media (prefers-reduced-motion:no-preference){.row,.chev{transition:background .15s ease}}
+
+/* ---- app install card (site content, not an ad slot) ---- */
+.installcard{margin:14px 0 0;display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--hair);background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow)}
+.installcard[hidden]{display:none}
+.installcard .ic{flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:var(--accent-soft);color:var(--accent-2);display:flex;align-items:center;justify-content:center}
+.installcard .tx{flex:1 1 auto;min-width:0}
+.installcard h2{margin:0 0 4px;font-size:15px;font-weight:700;color:var(--ink);line-height:1.4}
+.installcard p{margin:0;font-size:13px;color:var(--muted);line-height:1.6}
+.installcard .iosonly{display:none}
+.installcard[data-mode="ios"] .iosonly{display:block}
+.installcard[data-mode="ios"] .promptonly{display:none}
+.installcard .actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.installcard .btn-primary{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:9px;padding:9px 16px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.installcard .btn-ghost{font:inherit;font-size:13px;border:1px solid var(--hair);background:transparent;color:var(--muted);border-radius:9px;padding:9px 12px;cursor:pointer}
+.installcard .x{flex:0 0 auto;border:0;background:transparent;color:var(--muted);font-size:20px;line-height:1;padding:0 2px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -143,6 +158,24 @@ footer{text-align:center;color:var(--muted);font-size:11.5px;padding:16px 0 0;li
     <div class="brand"><b>قطارات مصر</b><span>مواعيد القطارات بين محطتين</span></div>
     <span class="pill">يعمل بدون نت</span>
   </header>
+
+  <section class="installcard" id="installCard" hidden aria-labelledby="installTitle">
+    <div class="ic" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="2.5" width="12" height="19" rx="3"></rect><path d="M12 7.5v5.5"></path><path d="M9.5 10.5 12 13l2.5-2.5"></path>
+      </svg>
+    </div>
+    <div class="tx">
+      <h2 id="installTitle">ثبّت التطبيق على شاشتك</h2>
+      <p class="promptonly">يفتح على طول من غير ما تدوّر على اللينك، ويشتغل بدون نت.</p>
+      <p class="iosonly">في سفاري: اضغط زر المشاركة (المربع اللي فيه سهم لفوق)، وبعدين اختار «إضافة إلى الشاشة الرئيسية».</p>
+      <div class="actions promptonly">
+        <button class="btn-primary" id="installBtn" type="button">تثبيت التطبيق</button>
+        <button class="btn-ghost" id="installLater" type="button">مش دلوقتي</button>
+      </div>
+    </div>
+    <button class="x" id="installClose" type="button" aria-label="إغلاق">×</button>
+  </section>
 
   <section class="card search">
     <div class="pickrow">
@@ -336,5 +369,61 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 }
 </script>
 
+
+<script>
+(function () {
+  var card = document.getElementById('installCard');
+  if (!card) return;
+  var KEY = 'egtrains-install-dismissed';
+  function wasDismissed() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function remember() { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+           window.navigator.standalone === true;
+  }
+  function isPhone() {
+    var ua = navigator.userAgent || '';
+    if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return true;
+    return !!(window.matchMedia && window.matchMedia('(max-width: 820px)').matches);
+  }
+  function isIOS() {
+    var ua = navigator.userAgent || '';
+    if (/iPhone|iPad|iPod/i.test(ua)) return true;
+    return navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  }
+  var deferred = null;
+  function show(mode) {
+    if (isStandalone() || wasDismissed()) return;
+    card.setAttribute('data-mode', mode);
+    card.hidden = false;
+  }
+  function hide() { card.hidden = true; }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    if (isPhone()) show('prompt');
+  });
+  window.addEventListener('appinstalled', function () { hide(); remember(); });
+
+  var btn = document.getElementById('installBtn');
+  if (btn) btn.addEventListener('click', function () {
+    if (!deferred) { card.setAttribute('data-mode', 'ios'); return; }
+    var ev = deferred; deferred = null;
+    ev.prompt();
+    if (ev.userChoice && ev.userChoice.then) {
+      ev.userChoice.then(function (choice) {
+        if (choice && choice.outcome === 'accepted') { hide(); remember(); }
+      });
+    }
+  });
+  ['installLater', 'installClose'].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener('click', function () { hide(); remember(); });
+  });
+
+  if (isIOS() && isPhone()) show('ios');
+})();
+</script>
 </body>
 </html>
