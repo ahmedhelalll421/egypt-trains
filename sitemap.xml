@@ -3,7 +3,7 @@
   <url><loc>https://egypt-trains-7jm.pages.dev/</loc><lastmod>2026-12-10</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://egypt-trains-7jm.pages.dev/routes/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://egypt-trains-7jm.pages.dev/stations/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://egypt-trains-7jm.pages.dev/prices/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://egypt-trains-7jm.pages.dev/prices</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://egypt-trains-7jm.pages.dev/about/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://egypt-trains-7jm.pages.dev/contact/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://egypt-trains-7jm.pages.dev/privacy/</loc><lastmod>2026-12-10</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -30,5 +30,4 @@
   <url><loc>https://egypt-trains-7jm.pages.dev/station/%D8%A7%D9%84%D9%85%D9%86%D9%8A%D8%A7/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://egypt-trains-7jm.pages.dev/station/%D8%A3%D8%B3%D9%8A%D9%88%D8%B7/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://egypt-trains-7jm.pages.dev/station/%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D8%B1/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://egypt-trains-7jm.pages.dev/station/%D8%A3%D8%B3%D9%88%D8%A7%D9%86/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 </urlset>
