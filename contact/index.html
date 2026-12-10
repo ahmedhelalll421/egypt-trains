@@ -9,6 +9,13 @@
 <title>تواصل معنا — قطارات مصر</title>
 <meta name="description" content="تواصل مع فريق قطارات مصر بخصوص مواعيد القطارات أو خطأ في البيانات.">
 <link rel="stylesheet" href="../assets/site.css">
+<style>
+.cf-row{display:flex;gap:8px;flex-wrap:wrap}
+.cf-row button{flex:1 1 150px}
+.cf button.alt{background:transparent;color:var(--accent);border:1px solid var(--hair);font-weight:600}
+.cf-err{margin:0;font-size:13px;color:#b3261e}
+.cf-hint{margin:0;font-size:12px;color:var(--muted);line-height:1.6}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -17,16 +24,20 @@
 <main>
 
 <h1>تواصل معنا</h1>
-<p class="lead">لو لقيت مواعيد غلط، أو محطة ناقصة، أو عندك اقتراح، اكتب لنا من الفورم ده.</p>
-<form class="cf" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-<input type="hidden" name="form-name" value="contact">
-<p hidden><label>لا تملأ ده<input name="bot-field"></label></p>
-<label for="n">الاسم</label><input id="n" name="name" type="text" required>
-<label for="e">البريد الإلكتروني (اختياري)</label><input id="e" name="email" type="email">
-<label for="m">رسالتك</label><textarea id="m" name="message" rows="5" required></textarea>
-<button type="submit">ابعت الرسالة</button>
+<p class="lead">لو لقيت مواعيد غلط، أو محطة ناقصة، أو عندك اقتراح، اكتب رسالتك وابعتها على واتساب أو بالإيميل.</p>
+<form class="cf" id="contactForm" novalidate>
+<label for="n">الاسم (اختياري)</label><input id="n" name="name" type="text" autocomplete="name">
+<label for="m">رسالتك</label><textarea id="m" name="message" rows="5" required placeholder="اكتب هنا"></textarea>
+<p class="cf-err" id="cfErr" hidden>اكتب رسالتك الأول.</p>
+<div class="cf-row">
+<button type="submit" id="cfWa">ابعت على واتساب</button>
+<button type="button" class="alt" id="cfMail">ابعت بالإيميل</button>
+</div>
+<p class="cf-hint">الرسالة بتتفتح في واتساب أو تطبيق البريد اللي عندك، ومش بتتبعت من الموقع نفسه.</p>
 </form>
-<div class="note"><h3>ملاحظة</h3><p>الفورم بيوصلنا على استضافة الموقع، ومحتاج إنترنيت عشان يتبعت. التطبيق نفسه شغال من غير نت.</p></div>
+
+<div class="note"><h3>أو كلمنا على طول</h3>
+<p>البريد: <a href="mailto:antikespris@gmail.com">antikespris@gmail.com</a></p></div>
 
 </main>
 <footer class="site">
@@ -34,5 +45,40 @@
 <p class="muted">البيانات من جدول هيئة السكك الحديدية المصرية، آخر تحديث ٦ ديسمبر ٢٠٢٦. الصفحة تعمل بدون إنترنت بعد أول زيارة.</p>
 </footer>
 </div>
+<script>
+(function () {
+  var form = document.getElementById('contactForm');
+  if (!form) return;
+  var nameEl = document.getElementById('n');
+  var msgEl = document.getElementById('m');
+  var err = document.getElementById('cfErr');
+  var WA = 'https://wa.me/201007742952';
+  var MAIL = 'antikespris@gmail.com';
+  function text() {
+    var n = (nameEl.value || '').trim();
+    var m = (msgEl.value || '').trim();
+    return (n ? ('الاسم: ' + n + '\n\n') : '') + m;
+  }
+  function ok() {
+    var has = (msgEl.value || '').trim().length > 0;
+    err.hidden = has;
+    if (!has) msgEl.focus();
+    return has;
+  }
+  function viaWhatsApp() {
+    if (!ok()) return;
+    var url = WA + '?text=' + encodeURIComponent('رسالة من موقع قطارات مصر' + '\n\n' + text());
+    window.open(url, '_blank', 'noopener');
+  }
+  function viaMail() {
+    if (!ok()) return;
+    var href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('رسالة من موقع قطارات مصر') + '&body=' + encodeURIComponent(text());
+    window.location.href = href;
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); viaWhatsApp(); });
+  var mailBtn = document.getElementById('cfMail');
+  if (mailBtn) mailBtn.addEventListener('click', viaMail);
+})();
+</script>
 </body>
 </html>
