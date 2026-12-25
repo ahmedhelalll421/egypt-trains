@@ -1,4 +1,4 @@
-const CACHE = 'egtrains-v10';
+const CACHE = 'egtrains-v11';
 const ASSETS = ['./', './trains.json', './manifest.webmanifest'];
 
 const OFFLINE = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
